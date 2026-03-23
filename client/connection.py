@@ -12,7 +12,12 @@ logger = logging.getLogger(__name__)
 
 class Connection:
     def __init__(self, server_addr: str):
-        self.channel = grpc.insecure_channel(server_addr)
+        self.channel = grpc.insecure_channel(server_addr, options=[
+            ('grpc.keepalive_time_ms', 60000),
+            ('grpc.keepalive_timeout_ms', 20000),
+            ('grpc.keepalive_permit_without_calls', 1),
+            ('grpc.max_receive_message_length', 100 * 1024 * 1024),
+        ])
         self.request_stub = grpc_stubs.RequestStub(self.channel)
         self.bi_stream = None
         self.connection_id = ""
