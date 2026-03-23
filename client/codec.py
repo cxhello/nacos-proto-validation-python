@@ -34,7 +34,7 @@ def build_payload(msg, type_name: str) -> pb.Payload:
     """Serialize a protobuf message into a Nacos Payload."""
     json_str = MessageToJson(
         msg,
-        including_default_value_fields=True,
+        always_print_fields_with_no_presence=True,
         preserving_proto_field_name=True,
     )
     return pb.Payload(
