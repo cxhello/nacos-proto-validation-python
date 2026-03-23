@@ -1,4 +1,4 @@
-PROTO_DIR := ../nacos-sdk-proto/proto
+PROTO_DIR := nacos-sdk-proto/proto
 GEN_DIR := gen
 
 .PHONY: generate clean test

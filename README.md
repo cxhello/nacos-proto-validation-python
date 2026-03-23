@@ -8,16 +8,19 @@ Related: [nacos#14683 - Multi-language SDK Proto Unification](https://github.com
 
 - Python 3.10+
 - Nacos Server running on `127.0.0.1:9848` (gRPC port)
-- Shared proto definitions at `../nacos-sdk-proto/proto/`
 
 ## Quick Start
 
 ```bash
+git clone --recurse-submodules https://github.com/cxhello/nacos-proto-validation-python.git
+cd nacos-proto-validation-python
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 make generate
 PYTHONPATH=. pytest -v tests/
 ```
+
+> If you already cloned without `--recurse-submodules`, run `git submodule update --init` to fetch the proto definitions.
 
 ## Test Results
 
@@ -36,8 +39,9 @@ PYTHONPATH=. pytest -v tests/
 | Zero-value | int zero emitted          | ✅ PASS |
 | Zero-value | empty map emitted         | ✅ PASS |
 | Zero-value | protojson comparison      | ✅ PASS |
+| Keepalive  | 60s registration survival | ✅ PASS |
 
-**13/13 tests passed** — Python `protobuf.json_format.MessageToJson` with `always_print_fields_with_no_presence=True` is fully compatible with Nacos Server's Jackson-based JSON deserialization.
+**14/14 tests passed** — Python `protobuf.json_format.MessageToJson` with `always_print_fields_with_no_presence=True` is fully compatible with Nacos Server's Jackson-based JSON deserialization.
 
 ## Key Finding
 
@@ -55,5 +59,6 @@ tests/
 ├── test_connection.py   # Handshake validation
 ├── test_config.py       # Config CRUD + Listen
 ├── test_naming.py       # Naming Register/Deregister/Query/Subscribe
-└── test_zero_values.py  # Zero-value edge cases
+├── test_zero_values.py  # Zero-value edge cases
+└── test_keepalive.py    # Ephemeral instance registration survival
 ```

@@ -1,0 +1,3 @@
+[submodule "nacos-sdk-proto"]
+	path = nacos-sdk-proto
+	url = https://github.com/cxhello/nacos-sdk-proto.git
